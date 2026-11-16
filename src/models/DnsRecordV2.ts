@@ -27,23 +27,17 @@ import {
  */
 export interface DnsRecordV2 {
     /**
+     * ID DNS-записи.
+     * @type {number}
+     * @memberof DnsRecordV2
+     */
+    id: number;
+    /**
      * Тип DNS-записи.
      * @type {string}
      * @memberof DnsRecordV2
      */
     type: DnsRecordV2TypeEnum;
-    /**
-     * ID DNS-записи.
-     * @type {number}
-     * @memberof DnsRecordV2
-     */
-    id?: number | null;
-    /**
-     * Полное имя основного домена.
-     * @type {string}
-     * @memberof DnsRecordV2
-     */
-    fqdn?: string;
     /**
      * 
      * @type {DnsRecordV2Data}
@@ -51,11 +45,17 @@ export interface DnsRecordV2 {
      */
     data: DnsRecordV2Data;
     /**
-     * Время жизни DNS-записи.
+     * Домен, относительно которого указано `data.subdomain`. Полное имя записи — `data.subdomain` + `.` + `fqdn`, а если `data.subdomain` нет — `fqdn`.
+     * @type {string}
+     * @memberof DnsRecordV2
+     */
+    fqdn: string;
+    /**
+     * Время жизни DNS-записи в секундах.
      * @type {number}
      * @memberof DnsRecordV2
      */
-    ttl?: number;
+    ttl: number | null;
 }
 
 
@@ -68,7 +68,11 @@ export const DnsRecordV2TypeEnum = {
     Cname: 'CNAME',
     Aaaa: 'AAAA',
     Mx: 'MX',
-    A: 'A'
+    A: 'A',
+    Ptr: 'PTR',
+    Https: 'HTTPS',
+    Svcb: 'SVCB',
+    Caa: 'CAA'
 } as const;
 export type DnsRecordV2TypeEnum = typeof DnsRecordV2TypeEnum[keyof typeof DnsRecordV2TypeEnum];
 
@@ -78,8 +82,11 @@ export type DnsRecordV2TypeEnum = typeof DnsRecordV2TypeEnum[keyof typeof DnsRec
  */
 export function instanceOfDnsRecordV2(value: object): boolean {
     let isInstance = true;
+    isInstance = isInstance && "id" in value;
     isInstance = isInstance && "type" in value;
     isInstance = isInstance && "data" in value;
+    isInstance = isInstance && "fqdn" in value;
+    isInstance = isInstance && "ttl" in value;
 
     return isInstance;
 }
@@ -94,11 +101,11 @@ export function DnsRecordV2FromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
+        'id': json['id'],
         'type': json['type'],
-        'id': !exists(json, 'id') ? undefined : json['id'],
-        'fqdn': !exists(json, 'fqdn') ? undefined : json['fqdn'],
         'data': DnsRecordV2DataFromJSON(json['data']),
-        'ttl': !exists(json, 'ttl') ? undefined : json['ttl'],
+        'fqdn': json['fqdn'],
+        'ttl': json['ttl'],
     };
 }
 
@@ -111,10 +118,10 @@ export function DnsRecordV2ToJSON(value?: DnsRecordV2 | null): any {
     }
     return {
         
-        'type': value.type,
         'id': value.id,
-        'fqdn': value.fqdn,
+        'type': value.type,
         'data': DnsRecordV2DataToJSON(value.data),
+        'fqdn': value.fqdn,
         'ttl': value.ttl,
     };
 }

@@ -501,6 +501,7 @@ export * from './GetDeployLogs200Response';
 export * from './GetDeploySettings200Response';
 export * from './GetDomain200Response';
 export * from './GetDomainDNSRecords200Response';
+export * from './GetDomainDNSRecordsV2200Response';
 export * from './GetDomainMailInfo200Response';
 export * from './GetDomainNameServers200Response';
 export * from './GetDomainRequests200Response';

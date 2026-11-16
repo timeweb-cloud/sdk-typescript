@@ -537,6 +537,7 @@ src/models/GetDeployLogs200Response.ts
 src/models/GetDeploySettings200Response.ts
 src/models/GetDomain200Response.ts
 src/models/GetDomainDNSRecords200Response.ts
+src/models/GetDomainDNSRecordsV2200Response.ts
 src/models/GetDomainMailInfo200Response.ts
 src/models/GetDomainNameServers200Response.ts
 src/models/GetDomainRequests200Response.ts

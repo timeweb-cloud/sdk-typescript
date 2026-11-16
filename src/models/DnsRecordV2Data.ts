@@ -20,19 +20,19 @@ import { exists, mapValues } from '../runtime';
  */
 export interface DnsRecordV2Data {
     /**
-     * Приоритет DNS-записи (для MX и SRV записей).
+     * Приоритет DNS-записи (для MX, SRV, HTTPS и SVCB записей).
      * @type {number}
      * @memberof DnsRecordV2Data
      */
     priority?: number;
     /**
-     * Имя поддомена (только поддомен без основного домена, например `sub` для `sub.example.com`). Для записей на основном домене это поле отсутствует в ответе.
+     * Имя записи относительно `fqdn`, например `sub` для `sub.example.com` или `mail._domainkey`. Для записей самого `fqdn` это поле отсутствует в ответе.
      * @type {string}
      * @memberof DnsRecordV2Data
      */
-    subdomain?: string | null;
+    subdomain?: string;
     /**
-     * Значение DNS-записи (для A, AAAA, TXT, CNAME, MX записей).
+     * Значение DNS-записи (для всех типов, кроме SRV: у SRV цель записи в поле `host`).
      * @type {string}
      * @memberof DnsRecordV2Data
      */

@@ -26,6 +26,7 @@ import type {
   DomainRegister,
   GetDomain200Response,
   GetDomainDNSRecords200Response,
+  GetDomainDNSRecordsV2200Response,
   GetDomainNameServers200Response,
   GetDomainRequests200Response,
   GetDomains200Response,
@@ -68,6 +69,8 @@ import {
     GetDomain200ResponseToJSON,
     GetDomainDNSRecords200ResponseFromJSON,
     GetDomainDNSRecords200ResponseToJSON,
+    GetDomainDNSRecordsV2200ResponseFromJSON,
+    GetDomainDNSRecordsV2200ResponseToJSON,
     GetDomainNameServers200ResponseFromJSON,
     GetDomainNameServers200ResponseToJSON,
     GetDomainRequests200ResponseFromJSON,
@@ -168,6 +171,10 @@ export interface GetDomainDNSRecordsRequest {
     fqdn: string;
     limit?: number;
     offset?: number;
+}
+
+export interface GetDomainDNSRecordsV2Request {
+    fqdn: string;
 }
 
 export interface GetDomainDefaultDNSRecordsRequest {
@@ -804,7 +811,7 @@ export class DomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Чтобы получить информацию обо всех пользовательских DNS-записях домена или поддомена, отправьте запрос GET на `/api/v1/domains/{fqdn}/dns-records`.
+     * Метод устарел. Используйте [GET /api/v2/domains/{fqdn}/dns-records](#operation/getDomainDNSRecordsV2).  Чтобы получить информацию обо всех пользовательских DNS-записях домена или поддомена, отправьте запрос GET на `/api/v1/domains/{fqdn}/dns-records`.
      * Получить информацию обо всех пользовательских DNS-записях домена или поддомена
      */
     async getDomainDNSRecordsRaw(requestParameters: GetDomainDNSRecordsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetDomainDNSRecords200Response>> {
@@ -843,11 +850,51 @@ export class DomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Чтобы получить информацию обо всех пользовательских DNS-записях домена или поддомена, отправьте запрос GET на `/api/v1/domains/{fqdn}/dns-records`.
+     * Метод устарел. Используйте [GET /api/v2/domains/{fqdn}/dns-records](#operation/getDomainDNSRecordsV2).  Чтобы получить информацию обо всех пользовательских DNS-записях домена или поддомена, отправьте запрос GET на `/api/v1/domains/{fqdn}/dns-records`.
      * Получить информацию обо всех пользовательских DNS-записях домена или поддомена
      */
     async getDomainDNSRecords(requestParameters: GetDomainDNSRecordsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDomainDNSRecords200Response> {
         const response = await this.getDomainDNSRecordsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Чтобы получить информацию обо всех пользовательских DNS-записях домена или поддомена, отправьте запрос GET на `/api/v2/domains/{fqdn}/dns-records`.  По основному домену возвращаются записи всей зоны, включая записи поддоменов: у них `fqdn` — основной домен, а `data.subdomain` — имя поддомена. По поддомену возвращаются только записи этого поддомена, без вложенных поддоменов: у них `fqdn` — сам поддомен, а поля `data.subdomain` нет. Полное имя записи — `data.subdomain` + `.` + `fqdn`.  Возвращаются все записи сразу, без пагинации.  Заменяет устаревший `GET /api/v1/domains/{fqdn}/dns-records`: тот по поддомену не возвращает его TXT-записи.
+     * Получить информацию обо всех пользовательских DNS-записях домена или поддомена
+     */
+    async getDomainDNSRecordsV2Raw(requestParameters: GetDomainDNSRecordsV2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetDomainDNSRecordsV2200Response>> {
+        if (requestParameters.fqdn === null || requestParameters.fqdn === undefined) {
+            throw new runtime.RequiredError('fqdn','Required parameter requestParameters.fqdn was null or undefined when calling getDomainDNSRecordsV2.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/api/v2/domains/{fqdn}/dns-records`.replace(`{${"fqdn"}}`, encodeURIComponent(String(requestParameters.fqdn))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetDomainDNSRecordsV2200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Чтобы получить информацию обо всех пользовательских DNS-записях домена или поддомена, отправьте запрос GET на `/api/v2/domains/{fqdn}/dns-records`.  По основному домену возвращаются записи всей зоны, включая записи поддоменов: у них `fqdn` — основной домен, а `data.subdomain` — имя поддомена. По поддомену возвращаются только записи этого поддомена, без вложенных поддоменов: у них `fqdn` — сам поддомен, а поля `data.subdomain` нет. Полное имя записи — `data.subdomain` + `.` + `fqdn`.  Возвращаются все записи сразу, без пагинации.  Заменяет устаревший `GET /api/v1/domains/{fqdn}/dns-records`: тот по поддомену не возвращает его TXT-записи.
+     * Получить информацию обо всех пользовательских DNS-записях домена или поддомена
+     */
+    async getDomainDNSRecordsV2(requestParameters: GetDomainDNSRecordsV2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDomainDNSRecordsV2200Response> {
+        const response = await this.getDomainDNSRecordsV2Raw(requestParameters, initOverrides);
         return await response.value();
     }
 
