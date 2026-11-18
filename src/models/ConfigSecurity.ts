@@ -39,12 +39,32 @@ export interface ConfigSecurity {
      */
     certificateId?: number | null;
     /**
+     * Версии SSL/TLS, по которым CDN принимает HTTPS-подключения. `null` — принимать все версии.
+     * @type {Set<string>}
+     * @memberof ConfigSecurity
+     */
+    sslProtocols?: Set<ConfigSecuritySslProtocolsEnum>;
+    /**
      * 
      * @type {ConfigSecuritySecureToken}
      * @memberof ConfigSecurity
      */
     secureToken?: ConfigSecuritySecureToken | null;
 }
+
+
+/**
+ * @export
+ */
+export const ConfigSecuritySslProtocolsEnum = {
+    Tlsv1: 'TLSv1',
+    Tlsv11: 'TLSv1.1',
+    Tlsv12: 'TLSv1.2',
+    Tlsv13: 'TLSv1.3',
+    Sslv3: 'SSLv3'
+} as const;
+export type ConfigSecuritySslProtocolsEnum = typeof ConfigSecuritySslProtocolsEnum[keyof typeof ConfigSecuritySslProtocolsEnum];
+
 
 /**
  * Check if a given object implements the ConfigSecurity interface.
@@ -67,6 +87,7 @@ export function ConfigSecurityFromJSONTyped(json: any, ignoreDiscriminator: bool
         
         'redirect': !exists(json, 'redirect') ? undefined : json['redirect'],
         'certificateId': !exists(json, 'certificate_id') ? undefined : json['certificate_id'],
+        'sslProtocols': !exists(json, 'ssl_protocols') ? undefined : json['ssl_protocols'],
         'secureToken': !exists(json, 'secure_token') ? undefined : ConfigSecuritySecureTokenFromJSON(json['secure_token']),
     };
 }
@@ -82,6 +103,7 @@ export function ConfigSecurityToJSON(value?: ConfigSecurity | null): any {
         
         'redirect': value.redirect,
         'certificate_id': value.certificateId,
+        'ssl_protocols': value.sslProtocols === undefined ? undefined : value.sslProtocols === null ? null : Array.from(value.sslProtocols as Set<any>),
         'secure_token': ConfigSecuritySecureTokenToJSON(value.secureToken),
     };
 }

@@ -33,6 +33,12 @@ export interface ConfigDelivery {
      */
     http3?: boolean;
     /**
+     * Раздавать контент по HTTP/2.
+     * @type {boolean}
+     * @memberof ConfigDelivery
+     */
+    http2?: boolean;
+    /**
      * Сжимать ответы алгоритмом gzip.
      * @type {boolean}
      * @memberof ConfigDelivery
@@ -84,6 +90,7 @@ export function ConfigDeliveryFromJSONTyped(json: any, ignoreDiscriminator: bool
     return {
         
         'http3': !exists(json, 'http3') ? undefined : json['http3'],
+        'http2': !exists(json, 'http2') ? undefined : json['http2'],
         'gzip': !exists(json, 'gzip') ? undefined : json['gzip'],
         'largeFiles': !exists(json, 'large_files') ? undefined : json['large_files'],
         'sliceSize': !exists(json, 'slice_size') ? undefined : json['slice_size'],
@@ -102,6 +109,7 @@ export function ConfigDeliveryToJSON(value?: ConfigDelivery | null): any {
     return {
         
         'http3': value.http3,
+        'http2': value.http2,
         'gzip': value.gzip,
         'large_files': value.largeFiles,
         'slice_size': value.sliceSize,
