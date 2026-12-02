@@ -39,7 +39,6 @@ import type {
   NodesResponse,
   PresetsResponse,
   ReduceNodes,
-  ResourcesResponse,
 } from '../models/index';
 import {
     AddonsConfigResponseFromJSON,
@@ -90,8 +89,6 @@ import {
     PresetsResponseToJSON,
     ReduceNodesFromJSON,
     ReduceNodesToJSON,
-    ResourcesResponseFromJSON,
-    ResourcesResponseToJSON,
 } from '../models/index';
 
 export interface CreateClusterRequest {
@@ -150,10 +147,6 @@ export interface GetClusterNodesFromGroupRequest {
     groupId: number;
     limit?: number;
     offset?: number;
-}
-
-export interface GetClusterResourcesRequest {
-    clusterId: number;
 }
 
 export interface GetClustersRequest {
@@ -731,46 +724,6 @@ export class KubernetesApi extends runtime.BaseAPI {
      */
     async getClusterNodesFromGroup(requestParameters: GetClusterNodesFromGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<NodesResponse> {
         const response = await this.getClusterNodesFromGroupRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Устаревший метод, работает только для старых кластеров. \\  Чтобы получить ресурсы кластера, отправьте GET-запрос в `/api/v1/k8s/clusters/{cluster_id}/resources`.
-     * Получение ресурсов кластера
-     */
-    async getClusterResourcesRaw(requestParameters: GetClusterResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcesResponse>> {
-        if (requestParameters.clusterId === null || requestParameters.clusterId === undefined) {
-            throw new runtime.RequiredError('clusterId','Required parameter requestParameters.clusterId was null or undefined when calling getClusterResources.');
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("Bearer", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        const response = await this.request({
-            path: `/api/v1/k8s/clusters/{cluster_id}/resources`.replace(`{${"cluster_id"}}`, encodeURIComponent(String(requestParameters.clusterId))),
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ResourcesResponseFromJSON(jsonValue));
-    }
-
-    /**
-     * Устаревший метод, работает только для старых кластеров. \\  Чтобы получить ресурсы кластера, отправьте GET-запрос в `/api/v1/k8s/clusters/{cluster_id}/resources`.
-     * Получение ресурсов кластера
-     */
-    async getClusterResources(requestParameters: GetClusterResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcesResponse> {
-        const response = await this.getClusterResourcesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

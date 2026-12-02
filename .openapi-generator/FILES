@@ -747,12 +747,10 @@ src/models/ResetAiSolutionChat200Response.ts
 src/models/Resource.ts
 src/models/ResourceTransfer.ts
 src/models/ResourceType.ts
-src/models/Resources.ts
 src/models/ResourcesListResult.ts
 src/models/ResourcesReadParams.ts
 src/models/ResourcesReadResult.ts
 src/models/ResourcesReadResultContentsInner.ts
-src/models/ResourcesResponse.ts
 src/models/RestorePoint.ts
 src/models/RetrievalMode.ts
 src/models/RetrievalModeRef.ts

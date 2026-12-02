@@ -81,20 +81,6 @@ export interface ClusterIn {
      */
     networkDriver: ClusterInNetworkDriverEnum;
     /**
-     * Логическое значение, которое показывает, использовать ли Ingress в кластере
-     * @type {boolean}
-     * @memberof ClusterIn
-     * @deprecated
-     */
-    isIngress?: boolean;
-    /**
-     * Логическое значение, которое показывает, использовать ли Kubernetes Dashboard в кластере
-     * @type {boolean}
-     * @memberof ClusterIn
-     * @deprecated
-     */
-    isK8sDashboard?: boolean;
-    /**
      * ID тарифа мастер-ноды. Нельзя передавать вместе с `configuration`
      * @type {number}
      * @memberof ClusterIn
@@ -201,8 +187,6 @@ export function ClusterInFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'k8sVersion': json['k8s_version'],
         'availabilityZone': !exists(json, 'availability_zone') ? undefined : json['availability_zone'],
         'networkDriver': json['network_driver'],
-        'isIngress': !exists(json, 'is_ingress') ? undefined : json['is_ingress'],
-        'isK8sDashboard': !exists(json, 'is_k8s_dashboard') ? undefined : json['is_k8s_dashboard'],
         'presetId': !exists(json, 'preset_id') ? undefined : json['preset_id'],
         '_configuration': !exists(json, 'configuration') ? undefined : ClusterInConfigurationFromJSON(json['configuration']),
         'masterNodesCount': !exists(json, 'master_nodes_count') ? undefined : json['master_nodes_count'],
@@ -229,8 +213,6 @@ export function ClusterInToJSON(value?: ClusterIn | null): any {
         'k8s_version': value.k8sVersion,
         'availability_zone': value.availabilityZone,
         'network_driver': value.networkDriver,
-        'is_ingress': value.isIngress,
-        'is_k8s_dashboard': value.isK8sDashboard,
         'preset_id': value.presetId,
         'configuration': ClusterInConfigurationToJSON(value._configuration),
         'master_nodes_count': value.masterNodesCount,

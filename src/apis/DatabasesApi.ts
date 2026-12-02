@@ -294,11 +294,6 @@ export interface RestoreDatabaseFromBackupRequest {
     backupId: number;
 }
 
-export interface RestoreDatabaseFromS3BackupRequest {
-    dbId: number;
-    backupId: string;
-}
-
 export interface UpdateDatabaseAutoBackupsSettingsRequest {
     dbId: number;
     updateAutoBackup: UpdateAutoBackup;
@@ -528,7 +523,7 @@ export class DatabasesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`, и восстановиться из нее нельзя. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.
+     * Метод устарел — используйте [POST /api/v1/dbs/{db_id}/backups](#operation/createDatabaseBackup).  Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.
      * Создание S3-бэкапа базы данных
      */
     async createDatabaseS3BackupRaw(requestParameters: CreateDatabaseS3BackupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateDatabaseS3Backup201Response>> {
@@ -562,7 +557,7 @@ export class DatabasesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`, и восстановиться из нее нельзя. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.
+     * Метод устарел — используйте [POST /api/v1/dbs/{db_id}/backups](#operation/createDatabaseBackup).  Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.
      * Создание S3-бэкапа базы данных
      */
     async createDatabaseS3Backup(requestParameters: CreateDatabaseS3BackupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateDatabaseS3Backup201Response> {
@@ -1720,49 +1715,6 @@ export class DatabasesApi extends runtime.BaseAPI {
      */
     async restoreDatabaseFromBackup(requestParameters: RestoreDatabaseFromBackupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.restoreDatabaseFromBackupRaw(requestParameters, initOverrides);
-    }
-
-    /**
-     * Чтобы восстановить кластер базы данных из резервной копии в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups/{backup_id}/restore`.   Тела запроса нет, тело ответа пустое. Восстановиться можно только из копии со статусом `success`.   Сразу после запуска кластер переходит в статус `backup_recovery`. Пока восстановление не завершится, создание, изменение и удаление резервных копий, а также повторный запуск восстановления недоступны.
-     * Восстановление базы данных из S3-бэкапа
-     */
-    async restoreDatabaseFromS3BackupRaw(requestParameters: RestoreDatabaseFromS3BackupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        if (requestParameters.dbId === null || requestParameters.dbId === undefined) {
-            throw new runtime.RequiredError('dbId','Required parameter requestParameters.dbId was null or undefined when calling restoreDatabaseFromS3Backup.');
-        }
-
-        if (requestParameters.backupId === null || requestParameters.backupId === undefined) {
-            throw new runtime.RequiredError('backupId','Required parameter requestParameters.backupId was null or undefined when calling restoreDatabaseFromS3Backup.');
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("Bearer", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        const response = await this.request({
-            path: `/api/v2/databases/{db_id}/backups/{backup_id}/restore`.replace(`{${"db_id"}}`, encodeURIComponent(String(requestParameters.dbId))).replace(`{${"backup_id"}}`, encodeURIComponent(String(requestParameters.backupId))),
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        return new runtime.VoidApiResponse(response);
-    }
-
-    /**
-     * Чтобы восстановить кластер базы данных из резервной копии в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups/{backup_id}/restore`.   Тела запроса нет, тело ответа пустое. Восстановиться можно только из копии со статусом `success`.   Сразу после запуска кластер переходит в статус `backup_recovery`. Пока восстановление не завершится, создание, изменение и удаление резервных копий, а также повторный запуск восстановления недоступны.
-     * Восстановление базы данных из S3-бэкапа
-     */
-    async restoreDatabaseFromS3Backup(requestParameters: RestoreDatabaseFromS3BackupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.restoreDatabaseFromS3BackupRaw(requestParameters, initOverrides);
     }
 
     /**
