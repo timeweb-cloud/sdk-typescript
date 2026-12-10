@@ -15,6 +15,7 @@
 
 import * as runtime from '../runtime';
 import type {
+  ComponentsSchemasBaseError,
   GetAccountStatus403Response,
   GetFinances400Response,
   GetFinances401Response,
@@ -26,9 +27,15 @@ import type {
   RegistryIn,
   RegistryResponse,
   RepositoriesResponse,
+  RepositoriesTagsResponse,
+  RetentionRulesListResponse,
+  RetentionRulesResponse,
   SchemasPresetsResponse,
+  UpdateRetentionRulesIn,
 } from '../models/index';
 import {
+    ComponentsSchemasBaseErrorFromJSON,
+    ComponentsSchemasBaseErrorToJSON,
     GetAccountStatus403ResponseFromJSON,
     GetAccountStatus403ResponseToJSON,
     GetFinances400ResponseFromJSON,
@@ -51,8 +58,16 @@ import {
     RegistryResponseToJSON,
     RepositoriesResponseFromJSON,
     RepositoriesResponseToJSON,
+    RepositoriesTagsResponseFromJSON,
+    RepositoriesTagsResponseToJSON,
+    RetentionRulesListResponseFromJSON,
+    RetentionRulesListResponseToJSON,
+    RetentionRulesResponseFromJSON,
+    RetentionRulesResponseToJSON,
     SchemasPresetsResponseFromJSON,
     SchemasPresetsResponseToJSON,
+    UpdateRetentionRulesInFromJSON,
+    UpdateRetentionRulesInToJSON,
 } from '../models/index';
 
 export interface CreateRegistryRequest {
@@ -71,9 +86,22 @@ export interface GetRegistryRepositoriesRequest {
     registryId: number;
 }
 
+export interface GetRegistryRepositoriesTagsRequest {
+    registryId: number;
+}
+
+export interface GetRegistryRetentionRulesRequest {
+    registryId: number;
+}
+
 export interface UpdateRegistryRequest {
     registryId: number;
     registryEdit: RegistryEdit;
+}
+
+export interface UpdateRegistryRetentionRulesRequest {
+    registryId: number;
+    updateRetentionRulesIn: UpdateRetentionRulesIn;
 }
 
 /**
@@ -316,6 +344,86 @@ export class ContainerRegistryApi extends runtime.BaseAPI {
     }
 
     /**
+     * Чтобы получить облегчённый список репозиториев и имён их тегов без метаданных манифестов, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/repositories/tags`.
+     * Получение списка репозиториев и их тегов
+     */
+    async getRegistryRepositoriesTagsRaw(requestParameters: GetRegistryRepositoriesTagsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RepositoriesTagsResponse>> {
+        if (requestParameters.registryId === null || requestParameters.registryId === undefined) {
+            throw new runtime.RequiredError('registryId','Required parameter requestParameters.registryId was null or undefined when calling getRegistryRepositoriesTags.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/api/v1/container-registry/{registry_id}/repositories/tags`.replace(`{${"registry_id"}}`, encodeURIComponent(String(requestParameters.registryId))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RepositoriesTagsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Чтобы получить облегчённый список репозиториев и имён их тегов без метаданных манифестов, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/repositories/tags`.
+     * Получение списка репозиториев и их тегов
+     */
+    async getRegistryRepositoriesTags(requestParameters: GetRegistryRepositoriesTagsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RepositoriesTagsResponse> {
+        const response = await this.getRegistryRepositoriesTagsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Чтобы получить список правил политики удаления (GC) реестра контейнеров, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/retention-rules`.
+     * Получение правил политики удаления образов
+     */
+    async getRegistryRetentionRulesRaw(requestParameters: GetRegistryRetentionRulesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RetentionRulesListResponse>> {
+        if (requestParameters.registryId === null || requestParameters.registryId === undefined) {
+            throw new runtime.RequiredError('registryId','Required parameter requestParameters.registryId was null or undefined when calling getRegistryRetentionRules.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/api/v1/container-registry/{registry_id}/retention-rules`.replace(`{${"registry_id"}}`, encodeURIComponent(String(requestParameters.registryId))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RetentionRulesListResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Чтобы получить список правил политики удаления (GC) реестра контейнеров, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/retention-rules`.
+     * Получение правил политики удаления образов
+     */
+    async getRegistryRetentionRules(requestParameters: GetRegistryRetentionRulesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RetentionRulesListResponse> {
+        const response = await this.getRegistryRetentionRulesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Чтобы обновить информацию о реестре, отправьте PATCH-запрос в `/api/v1/container-registry/{registry_id}`
      * Обновление информации о реестре
      */
@@ -359,6 +467,53 @@ export class ContainerRegistryApi extends runtime.BaseAPI {
      */
     async updateRegistry(requestParameters: UpdateRegistryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RegistryResponse> {
         const response = await this.updateRegistryRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Чтобы полностью обновить правила политики удаления (GC) реестра контейнеров, отправьте PUT-запрос на `/api/v1/container-registry/{registry_id}/retention-rules`. Передача пустого массива `rules: []` удаляет все правила.
+     * Сохранение правил политики удаления образов
+     */
+    async updateRegistryRetentionRulesRaw(requestParameters: UpdateRegistryRetentionRulesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RetentionRulesResponse>> {
+        if (requestParameters.registryId === null || requestParameters.registryId === undefined) {
+            throw new runtime.RequiredError('registryId','Required parameter requestParameters.registryId was null or undefined when calling updateRegistryRetentionRules.');
+        }
+
+        if (requestParameters.updateRetentionRulesIn === null || requestParameters.updateRetentionRulesIn === undefined) {
+            throw new runtime.RequiredError('updateRetentionRulesIn','Required parameter requestParameters.updateRetentionRulesIn was null or undefined when calling updateRegistryRetentionRules.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/api/v1/container-registry/{registry_id}/retention-rules`.replace(`{${"registry_id"}}`, encodeURIComponent(String(requestParameters.registryId))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateRetentionRulesInToJSON(requestParameters.updateRetentionRulesIn),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RetentionRulesResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Чтобы полностью обновить правила политики удаления (GC) реестра контейнеров, отправьте PUT-запрос на `/api/v1/container-registry/{registry_id}/retention-rules`. Передача пустого массива `rules: []` удаляет все правила.
+     * Сохранение правил политики удаления образов
+     */
+    async updateRegistryRetentionRules(requestParameters: UpdateRegistryRetentionRulesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RetentionRulesResponse> {
+        const response = await this.updateRegistryRetentionRulesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

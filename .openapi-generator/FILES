@@ -235,6 +235,7 @@ src/models/ConnectSkills.ts
 src/models/ConnectTelegram.ts
 src/models/ContainerRegistryPresetsInner.ts
 src/models/ContainerRegistryRepositoriesInner.ts
+src/models/ContainerRegistryRepositoriesTagsInner.ts
 src/models/CreateAdmin.ts
 src/models/CreateAgent.ts
 src/models/CreateAgent201Response.ts
@@ -741,6 +742,7 @@ src/models/RemoveIps.ts
 src/models/Replica.ts
 src/models/ReplicaDisk.ts
 src/models/RepositoriesResponse.ts
+src/models/RepositoriesTagsResponse.ts
 src/models/Repository.ts
 src/models/ResetAiSolutionChat.ts
 src/models/ResetAiSolutionChat200Response.ts
@@ -752,6 +754,11 @@ src/models/ResourcesReadParams.ts
 src/models/ResourcesReadResult.ts
 src/models/ResourcesReadResultContentsInner.ts
 src/models/RestorePoint.ts
+src/models/RetentionRuleIn.ts
+src/models/RetentionRuleOut.ts
+src/models/RetentionRulePeriod.ts
+src/models/RetentionRulesListResponse.ts
+src/models/RetentionRulesResponse.ts
 src/models/RetrievalMode.ts
 src/models/RetrievalModeRef.ts
 src/models/RouterEdit.ts
@@ -907,6 +914,7 @@ src/models/UpdateNotificationSettingsRequestSettingsInner.ts
 src/models/UpdateNotificationSettingsRequestSettingsInnerChannels.ts
 src/models/UpdatePerson.ts
 src/models/UpdateProject.ts
+src/models/UpdateRetentionRulesIn.ts
 src/models/UpdateRule.ts
 src/models/UpdateS3Backup.ts
 src/models/UpdateServer.ts
