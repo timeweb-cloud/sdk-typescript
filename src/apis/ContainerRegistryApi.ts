@@ -16,6 +16,7 @@
 import * as runtime from '../runtime';
 import type {
   ComponentsSchemasBaseError,
+  GcScansListResponse,
   GetAccountStatus403Response,
   GetFinances400Response,
   GetFinances401Response,
@@ -31,11 +32,14 @@ import type {
   RetentionRulesListResponse,
   RetentionRulesResponse,
   SchemasPresetsResponse,
+  StartGcScanResponse,
   UpdateRetentionRulesIn,
 } from '../models/index';
 import {
     ComponentsSchemasBaseErrorFromJSON,
     ComponentsSchemasBaseErrorToJSON,
+    GcScansListResponseFromJSON,
+    GcScansListResponseToJSON,
     GetAccountStatus403ResponseFromJSON,
     GetAccountStatus403ResponseToJSON,
     GetFinances400ResponseFromJSON,
@@ -66,6 +70,8 @@ import {
     RetentionRulesResponseToJSON,
     SchemasPresetsResponseFromJSON,
     SchemasPresetsResponseToJSON,
+    StartGcScanResponseFromJSON,
+    StartGcScanResponseToJSON,
     UpdateRetentionRulesInFromJSON,
     UpdateRetentionRulesInToJSON,
 } from '../models/index';
@@ -82,6 +88,19 @@ export interface GetRegistryRequest {
     registryId: number;
 }
 
+export interface GetRegistryGcScanReportRequest {
+    registryId: number;
+    scanId: number;
+    lang?: GetRegistryGcScanReportLangEnum;
+    tz?: string;
+}
+
+export interface GetRegistryGcScansRequest {
+    registryId: number;
+    limit?: number;
+    offset?: number;
+}
+
 export interface GetRegistryRepositoriesRequest {
     registryId: number;
 }
@@ -91,6 +110,10 @@ export interface GetRegistryRepositoriesTagsRequest {
 }
 
 export interface GetRegistryRetentionRulesRequest {
+    registryId: number;
+}
+
+export interface StartRegistryGcScanRequest {
     registryId: number;
 }
 
@@ -268,6 +291,106 @@ export class ContainerRegistryApi extends runtime.BaseAPI {
     }
 
     /**
+     * Чтобы скачать `.txt`-отчёт по выбранному сканированию с перечнем тегов к удалению, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report`.
+     * Скачивание текстового отчёта сканирования реестра
+     */
+    async getRegistryGcScanReportRaw(requestParameters: GetRegistryGcScanReportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Blob>> {
+        if (requestParameters.registryId === null || requestParameters.registryId === undefined) {
+            throw new runtime.RequiredError('registryId','Required parameter requestParameters.registryId was null or undefined when calling getRegistryGcScanReport.');
+        }
+
+        if (requestParameters.scanId === null || requestParameters.scanId === undefined) {
+            throw new runtime.RequiredError('scanId','Required parameter requestParameters.scanId was null or undefined when calling getRegistryGcScanReport.');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters.lang !== undefined) {
+            queryParameters['lang'] = requestParameters.lang;
+        }
+
+        if (requestParameters.tz !== undefined) {
+            queryParameters['tz'] = requestParameters.tz;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report`.replace(`{${"registry_id"}}`, encodeURIComponent(String(requestParameters.registryId))).replace(`{${"scan_id"}}`, encodeURIComponent(String(requestParameters.scanId))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.BlobApiResponse(response);
+    }
+
+    /**
+     * Чтобы скачать `.txt`-отчёт по выбранному сканированию с перечнем тегов к удалению, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report`.
+     * Скачивание текстового отчёта сканирования реестра
+     */
+    async getRegistryGcScanReport(requestParameters: GetRegistryGcScanReportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Blob> {
+        const response = await this.getRegistryGcScanReportRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Чтобы получить пагинированный список завершённых ручных сканирований реестра контейнеров и флаг текущего выполнения `is_running`, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans`.
+     * Получение истории сканирований реестра
+     */
+    async getRegistryGcScansRaw(requestParameters: GetRegistryGcScansRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GcScansListResponse>> {
+        if (requestParameters.registryId === null || requestParameters.registryId === undefined) {
+            throw new runtime.RequiredError('registryId','Required parameter requestParameters.registryId was null or undefined when calling getRegistryGcScans.');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters.limit !== undefined) {
+            queryParameters['limit'] = requestParameters.limit;
+        }
+
+        if (requestParameters.offset !== undefined) {
+            queryParameters['offset'] = requestParameters.offset;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/api/v1/container-registry/{registry_id}/gc-scans`.replace(`{${"registry_id"}}`, encodeURIComponent(String(requestParameters.registryId))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GcScansListResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Чтобы получить пагинированный список завершённых ручных сканирований реестра контейнеров и флаг текущего выполнения `is_running`, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans`.
+     * Получение истории сканирований реестра
+     */
+    async getRegistryGcScans(requestParameters: GetRegistryGcScansRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GcScansListResponse> {
+        const response = await this.getRegistryGcScansRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Чтобы получить список тарифов, отправьте GET-запрос в `/api/v1/container-registry/presets`.
      * Получение списка тарифов
      */
@@ -424,6 +547,46 @@ export class ContainerRegistryApi extends runtime.BaseAPI {
     }
 
     /**
+     * Чтобы асинхронно запустить пробное (`dry-run`) сканирование реестра без удаления образов, отправьте POST-запрос на `/api/v1/container-registry/{registry_id}/gc-scans`. Статус завершения можно отслеживать через GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans` по полю `is_running`.
+     * Запуск ручного сканирования реестра
+     */
+    async startRegistryGcScanRaw(requestParameters: StartRegistryGcScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartGcScanResponse>> {
+        if (requestParameters.registryId === null || requestParameters.registryId === undefined) {
+            throw new runtime.RequiredError('registryId','Required parameter requestParameters.registryId was null or undefined when calling startRegistryGcScan.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/api/v1/container-registry/{registry_id}/gc-scans`.replace(`{${"registry_id"}}`, encodeURIComponent(String(requestParameters.registryId))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StartGcScanResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Чтобы асинхронно запустить пробное (`dry-run`) сканирование реестра без удаления образов, отправьте POST-запрос на `/api/v1/container-registry/{registry_id}/gc-scans`. Статус завершения можно отслеживать через GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans` по полю `is_running`.
+     * Запуск ручного сканирования реестра
+     */
+    async startRegistryGcScan(requestParameters: StartRegistryGcScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartGcScanResponse> {
+        const response = await this.startRegistryGcScanRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Чтобы обновить информацию о реестре, отправьте PATCH-запрос в `/api/v1/container-registry/{registry_id}`
      * Обновление информации о реестре
      */
@@ -518,3 +681,12 @@ export class ContainerRegistryApi extends runtime.BaseAPI {
     }
 
 }
+
+/**
+ * @export
+ */
+export const GetRegistryGcScanReportLangEnum = {
+    Ru: 'RU',
+    En: 'EN'
+} as const;
+export type GetRegistryGcScanReportLangEnum = typeof GetRegistryGcScanReportLangEnum[keyof typeof GetRegistryGcScanReportLangEnum];

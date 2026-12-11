@@ -432,6 +432,8 @@ src/models/ForwardingOutgoingIsDisabled.ts
 src/models/ForwardingOutgoingIsEnabled.ts
 src/models/Frameworks.ts
 src/models/Free.ts
+src/models/GcScanOut.ts
+src/models/GcScansListResponse.ts
 src/models/GetAccountStatus200Response.ts
 src/models/GetAccountStatus403Response.ts
 src/models/GetAgentBotMaxBots200Response.ts
@@ -667,6 +669,7 @@ src/models/MailboxesBatchV2.ts
 src/models/MasterPresetOutApi.ts
 src/models/Meta.ts
 src/models/Meta1.ts
+src/models/Meta2.ts
 src/models/Model.ts
 src/models/ModelBatch.ts
 src/models/ModelParamInfo.ts
@@ -829,6 +832,7 @@ src/models/SpamProtectionIsDisabled.ts
 src/models/SpamProtectionIsEnabled.ts
 src/models/SshKey.ts
 src/models/SshKeyUsedByInner.ts
+src/models/StartGcScanResponse.ts
 src/models/StaticRouteIn.ts
 src/models/StaticRouteOut.ts
 src/models/StaticRouteResponse.ts
