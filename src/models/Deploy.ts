@@ -30,6 +30,7 @@ export interface Deploy {
      * ID приложения.
      * @type {string}
      * @memberof Deploy
+     * @deprecated
      */
     appId: string;
     /**
