@@ -15,7 +15,7 @@
 
 import * as runtime from '../runtime';
 import type {
-  GetAccountStatus403Response,
+  GetAccountDeductions403Response,
   GetAgentsTokenPackages200Response,
   GetAiModelParameters200Response,
   GetAiModelTokenPackages200Response,
@@ -30,8 +30,8 @@ import type {
   GetModelsV3200Response,
 } from '../models/index';
 import {
-    GetAccountStatus403ResponseFromJSON,
-    GetAccountStatus403ResponseToJSON,
+    GetAccountDeductions403ResponseFromJSON,
+    GetAccountDeductions403ResponseToJSON,
     GetAgentsTokenPackages200ResponseFromJSON,
     GetAgentsTokenPackages200ResponseToJSON,
     GetAiModelParameters200ResponseFromJSON,

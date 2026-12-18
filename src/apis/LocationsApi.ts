@@ -15,7 +15,7 @@
 
 import * as runtime from '../runtime';
 import type {
-  GetAccountStatus403Response,
+  GetAccountDeductions403Response,
   GetFinances400Response,
   GetFinances401Response,
   GetFinances429Response,
@@ -23,8 +23,8 @@ import type {
   GetLocations200Response,
 } from '../models/index';
 import {
-    GetAccountStatus403ResponseFromJSON,
-    GetAccountStatus403ResponseToJSON,
+    GetAccountDeductions403ResponseFromJSON,
+    GetAccountDeductions403ResponseToJSON,
     GetFinances400ResponseFromJSON,
     GetFinances400ResponseToJSON,
     GetFinances401ResponseFromJSON,

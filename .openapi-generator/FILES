@@ -332,6 +332,7 @@ src/models/CreateTool.ts
 src/models/CreateVPC201Response.ts
 src/models/CreateVpc.ts
 src/models/CrispIntegration.ts
+src/models/DailyDeduction.ts
 src/models/DatabaseAdmin.ts
 src/models/DatabaseAdminInstancesInner.ts
 src/models/DatabaseCluster.ts
@@ -367,6 +368,10 @@ src/models/DedicatedServerPreset.ts
 src/models/DedicatedServerPresetCpu.ts
 src/models/DedicatedServerPresetDisk.ts
 src/models/DedicatedServerPresetMemory.ts
+src/models/DeductionService.ts
+src/models/DeductionServiceParentResource.ts
+src/models/DeductionServiceProject.ts
+src/models/DeductionTopUp.ts
 src/models/DeleteAgent.ts
 src/models/DeleteBalancer200Response.ts
 src/models/DeleteCluster200Response.ts
@@ -434,8 +439,10 @@ src/models/Frameworks.ts
 src/models/Free.ts
 src/models/GcScanOut.ts
 src/models/GcScansListResponse.ts
+src/models/GetAccountDeductions200Response.ts
+src/models/GetAccountDeductions200ResponseMeta.ts
+src/models/GetAccountDeductions403Response.ts
 src/models/GetAccountStatus200Response.ts
-src/models/GetAccountStatus403Response.ts
 src/models/GetAgentBotMaxBots200Response.ts
 src/models/GetAgentBotMaxBots200ResponseMeta.ts
 src/models/GetAgentBotMaxBotsByAgent200Response.ts

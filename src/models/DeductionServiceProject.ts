@@ -14,67 +14,68 @@
 
 import { exists, mapValues } from '../runtime';
 /**
- * 
+ * Проект, к которому относится списание. Для разовых списаний и списаний без определённого проекта возвращается `null`.
  * @export
- * @interface GetAccountStatus403Response
+ * @interface DeductionServiceProject
  */
-export interface GetAccountStatus403Response {
+export interface DeductionServiceProject {
     /**
-     * Короткий идентификатор, соответствующий возвращаемому коду состояния HTTP.
+     * Идентификатор проекта.
      * @type {number}
-     * @memberof GetAccountStatus403Response
+     * @memberof DeductionServiceProject
      */
-    statusCode: number;
+    id: number;
     /**
-     * Сообщение, предоставляющее дополнительную информацию об ошибке, в том числе сведения, помогающие устранить ее, когда это возможно.
+     * Название проекта.
      * @type {string}
-     * @memberof GetAccountStatus403Response
+     * @memberof DeductionServiceProject
      */
-    message?: string;
+    name: string;
     /**
-     * Краткое описание ошибки HTTP на основе статуса.
-     * @type {string}
-     * @memberof GetAccountStatus403Response
+     * Удалён ли проект.
+     * @type {boolean}
+     * @memberof DeductionServiceProject
      */
-    errorCode: string;
+    deleted: boolean;
     /**
-     * ID запроса, который можно указывать при обращении в службу технической поддержки, чтобы помочь определить проблему.
-     * @type {string}
-     * @memberof GetAccountStatus403Response
+     * Если `true`, история привязки на момент списания недоступна и проект определён по текущей привязке ресурса.
+     * @type {boolean}
+     * @memberof DeductionServiceProject
      */
-    responseId: string;
+    inferred: boolean;
 }
 
 /**
- * Check if a given object implements the GetAccountStatus403Response interface.
+ * Check if a given object implements the DeductionServiceProject interface.
  */
-export function instanceOfGetAccountStatus403Response(value: object): boolean {
+export function instanceOfDeductionServiceProject(value: object): boolean {
     let isInstance = true;
-    isInstance = isInstance && "statusCode" in value;
-    isInstance = isInstance && "errorCode" in value;
-    isInstance = isInstance && "responseId" in value;
+    isInstance = isInstance && "id" in value;
+    isInstance = isInstance && "name" in value;
+    isInstance = isInstance && "deleted" in value;
+    isInstance = isInstance && "inferred" in value;
 
     return isInstance;
 }
 
-export function GetAccountStatus403ResponseFromJSON(json: any): GetAccountStatus403Response {
-    return GetAccountStatus403ResponseFromJSONTyped(json, false);
+export function DeductionServiceProjectFromJSON(json: any): DeductionServiceProject {
+    return DeductionServiceProjectFromJSONTyped(json, false);
 }
 
-export function GetAccountStatus403ResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetAccountStatus403Response {
+export function DeductionServiceProjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeductionServiceProject {
     if ((json === undefined) || (json === null)) {
         return json;
     }
     return {
         
-        'statusCode': json['status_code'],
-        'message': !exists(json, 'message') ? undefined : json['message'],
-        'errorCode': json['error_code'],
-        'responseId': json['response_id'],
+        'id': json['id'],
+        'name': json['name'],
+        'deleted': json['deleted'],
+        'inferred': json['inferred'],
     };
 }
 
-export function GetAccountStatus403ResponseToJSON(value?: GetAccountStatus403Response | null): any {
+export function DeductionServiceProjectToJSON(value?: DeductionServiceProject | null): any {
     if (value === undefined) {
         return undefined;
     }
@@ -83,10 +84,10 @@ export function GetAccountStatus403ResponseToJSON(value?: GetAccountStatus403Res
     }
     return {
         
-        'status_code': value.statusCode,
-        'message': value.message,
-        'error_code': value.errorCode,
-        'response_id': value.responseId,
+        'id': value.id,
+        'name': value.name,
+        'deleted': value.deleted,
+        'inferred': value.inferred,
     };
 }
 

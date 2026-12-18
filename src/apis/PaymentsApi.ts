@@ -15,6 +15,8 @@
 
 import * as runtime from '../runtime';
 import type {
+  GetAccountDeductions200Response,
+  GetAccountDeductions403Response,
   GetFinances200Response,
   GetFinances400Response,
   GetFinances401Response,
@@ -23,6 +25,10 @@ import type {
   GetServicePrices200Response,
 } from '../models/index';
 import {
+    GetAccountDeductions200ResponseFromJSON,
+    GetAccountDeductions200ResponseToJSON,
+    GetAccountDeductions403ResponseFromJSON,
+    GetAccountDeductions403ResponseToJSON,
     GetFinances200ResponseFromJSON,
     GetFinances200ResponseToJSON,
     GetFinances400ResponseFromJSON,
@@ -37,10 +43,72 @@ import {
     GetServicePrices200ResponseToJSON,
 } from '../models/index';
 
+export interface GetAccountDeductionsRequest {
+    dateFrom: Date;
+    dateTo: Date;
+    grouping?: GetAccountDeductionsGroupingEnum;
+}
+
 /**
  * 
  */
 export class PaymentsApi extends runtime.BaseAPI {
+
+    /**
+     * Возвращает списания и пополнения баланса аккаунта по дням. Для запроса нужен доступ к разделу «Финансы».  **История доступна с 1 мая 2026 года.** Если `date_from` раньше этой даты, API вернёт данные с 1 мая. Если `date_to` тоже раньше этой даты, массив `deductions` будет пустым.  Обе даты входят в период. Границы дня определяются по московскому времени (UTC+3). Чтобы получить данные за один день, укажите одинаковые даты. Если `date_to` в будущем, период заканчивается текущим днём.  API возвращает только дни со списаниями или пополнениями. Пагинации нет. При ошибке `too_many_charges` сократите период запроса.
+     * Получение истории списаний
+     */
+    async getAccountDeductionsRaw(requestParameters: GetAccountDeductionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetAccountDeductions200Response>> {
+        if (requestParameters.dateFrom === null || requestParameters.dateFrom === undefined) {
+            throw new runtime.RequiredError('dateFrom','Required parameter requestParameters.dateFrom was null or undefined when calling getAccountDeductions.');
+        }
+
+        if (requestParameters.dateTo === null || requestParameters.dateTo === undefined) {
+            throw new runtime.RequiredError('dateTo','Required parameter requestParameters.dateTo was null or undefined when calling getAccountDeductions.');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters.dateFrom !== undefined) {
+            queryParameters['date_from'] = (requestParameters.dateFrom as any).toISOString().substring(0,10);
+        }
+
+        if (requestParameters.dateTo !== undefined) {
+            queryParameters['date_to'] = (requestParameters.dateTo as any).toISOString().substring(0,10);
+        }
+
+        if (requestParameters.grouping !== undefined) {
+            queryParameters['grouping'] = requestParameters.grouping;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/api/v1/account/charges`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetAccountDeductions200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Возвращает списания и пополнения баланса аккаунта по дням. Для запроса нужен доступ к разделу «Финансы».  **История доступна с 1 мая 2026 года.** Если `date_from` раньше этой даты, API вернёт данные с 1 мая. Если `date_to` тоже раньше этой даты, массив `deductions` будет пустым.  Обе даты входят в период. Границы дня определяются по московскому времени (UTC+3). Чтобы получить данные за один день, укажите одинаковые даты. Если `date_to` в будущем, период заканчивается текущим днём.  API возвращает только дни со списаниями или пополнениями. Пагинации нет. При ошибке `too_many_charges` сократите период запроса.
+     * Получение истории списаний
+     */
+    async getAccountDeductions(requestParameters: GetAccountDeductionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetAccountDeductions200Response> {
+        const response = await this.getAccountDeductionsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Чтобы получить платежную информацию, отправьте GET-запрос на `/api/v1/account/finances`.
@@ -115,3 +183,12 @@ export class PaymentsApi extends runtime.BaseAPI {
     }
 
 }
+
+/**
+ * @export
+ */
+export const GetAccountDeductionsGroupingEnum = {
+    ServiceType: 'service_type',
+    Resource: 'resource'
+} as const;
+export type GetAccountDeductionsGroupingEnum = typeof GetAccountDeductionsGroupingEnum[keyof typeof GetAccountDeductionsGroupingEnum];
